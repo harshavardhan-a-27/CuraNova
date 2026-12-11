@@ -1,0 +1,451 @@
+
+/* =========================================
+   HOSPITAL MANAGEMENT SYSTEM
+   Main Stylesheet
+   Theme: Blue and White
+========================================= */
+
+/* GLOBAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f7fb;
+    color: #263746;
+}
+
+/* HEADER */
+
+.header {
+    background: #087eaa;
+    color: white;
+    padding: 22px 40px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.header p {
+    margin: 7px 0 0;
+    color: #e4f5fc;
+    font-size: 14px;
+}
+
+/* NAVIGATION */
+
+.nav {
+    background: white;
+    padding: 16px 40px;
+    border-bottom: 1px solid #dce8ee;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #087eaa;
+    font-weight: bold;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.nav a:hover {
+    color: #045577;
+}
+
+/* MAIN CONTENT */
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(30, 80, 110, 0.08);
+}
+
+.card h2 {
+    color: #087eaa;
+    margin-top: 0;
+}
+
+.subtitle {
+    color: #758795;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* FORMS */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccdbe3;
+    border-radius: 7px;
+    background: #fbfdfe;
+    font-size: 14px;
+    color: #263746;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #087eaa;
+    box-shadow: 0 0 0 3px rgba(8, 126, 170, 0.12);
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #087eaa;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #056488;
+    color: white;
+}
+
+.btn-secondary {
+    background: #16a085;
+}
+
+.btn-secondary:hover {
+    background: #11816c;
+}
+
+/* TABLES */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.appointment-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+.appointment-table th {
+    background: #087eaa;
+    color: white;
+    padding: 14px 12px;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.appointment-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #e4edf2;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.appointment-table tr:nth-child(even) {
+    background: #f3f9fc;
+}
+
+.appointment-table tr:hover {
+    background: #e5f4fa;
+}
+
+/* DASHBOARD */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(30, 80, 110, 0.08);
+    border-left: 5px solid #087eaa;
+}
+
+.dashboard-card h3 {
+    color: #087eaa;
+    margin-top: 0;
+}
+
+.dashboard-card p {
+    color: #758795;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.dashboard-card .btn {
+    margin-top: 10px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #82939e;
+    font-size: 13px;
+}
+
+/* APPOINTMENT CRUD BUTTONS */
+
+.action-cell {
+    white-space: nowrap;
+}
+
+.action-cell button,
+.action-cell a {
+    margin: 3px;
+}
+
+.action-edit,
+.action-delete {
+    display: inline-block;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.action-edit {
+    background: #e1f2fb;
+    color: #087eaa;
+}
+
+.action-edit:hover {
+    background: #c5e8f8;
+}
+
+.action-delete {
+    background: #fde8e8;
+    color: #d93636;
+}
+
+.action-delete:hover {
+    background: #f9d0d0;
+}
+
+/* UPDATE FORM */
+
+.card hr {
+    border: none;
+    border-top: 1px solid #e4edf2;
+    margin: 25px 0;
+}
+
+/* DELETE CONFIRMATION POPUP */
+
+.delete-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(15, 35, 50, 0.60);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.delete-modal.show {
+    display: flex;
+}
+
+.delete-modal-content {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 30px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    animation: popupShow 0.2s ease-out;
+}
+
+.delete-icon {
+    width: 55px;
+    height: 55px;
+    line-height: 55px;
+    border-radius: 50%;
+    background: #fde8e8;
+    color: #dc3545;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0 auto 18px;
+}
+
+.delete-modal-content h2 {
+    color: #087eaa;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.delete-modal-content p {
+    color: #687b8a;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.delete-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.cancel-btn,
+.confirm-delete-btn {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: #eaf1f5;
+    color: #405767;
+}
+
+.cancel-btn:hover {
+    background: #dce7ed;
+}
+
+.confirm-delete-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.confirm-delete-btn:hover {
+    background: #bd2635;
+}
+
+/* SUCCESS MESSAGE */
+
+.success-message {
+    background: #e5f7ed;
+    color: #16834a;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* POPUP ANIMATION */
+
+@keyframes popupShow {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 20px;
+    }
+
+    .nav {
+        padding: 15px 20px;
+        gap: 10px;
+    }
+
+    .nav a {
+        margin-right: 5px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 100%;
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .nav a {
+        font-size: 13px;
+    }
+
+    .delete-modal-content {
+        padding: 25px 18px;
+    }
+
+    .delete-modal-actions {
+        flex-direction: column;
+    }
+
+    .action-edit,
+    .action-delete {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+}

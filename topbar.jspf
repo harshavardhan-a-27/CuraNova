@@ -1,0 +1,26 @@
+<%-- CuraNova shared top bar: brand, navigation, admin menu --%>
+<%
+String __uri = request.getRequestURI();
+String __page = __uri.substring(__uri.lastIndexOf('/') + 1);
+String[][] __nav = {
+  {"index.jsp","Dashboard","bi-speedometer2"},
+  {"patients.jsp","Patients","bi-people"},
+  {"doctors.jsp","Doctors","bi-person-badge"},
+  {"bookAppointment.jsp","Book Appointment","bi-calendar-plus"},
+  {"viewAppointments.jsp","Appointments","bi-calendar-check"},
+  {"patientHistory.jsp","Patient History","bi-clipboard2-pulse"}
+};
+Object __an = session.getAttribute("adminName");
+%>
+<header class="cn-topbar">
+  <a class="cn-brand" href="index.jsp"><i class="bi bi-heart-pulse-fill"></i> CuraNova <small>Hospital Care Suite</small></a>
+  <nav class="cn-nav">
+    <% for (String[] n : __nav) { %>
+      <a href="<%= n[0] %>" class="<%= n[0].equals(__page) ? "active" : "" %>"><i class="bi <%= n[2] %>"></i> <span><%= n[1] %></span></a>
+    <% } %>
+  </nav>
+  <div class="cn-user">
+    <a href="account.jsp" title="System Administrator"><i class="bi bi-person-circle"></i> <%= __an == null ? "Admin" : com.hospital.util.WebUtil.esc(__an) %></a>
+    <a href="logout.jsp" class="cn-logout" title="Sign out"><i class="bi bi-box-arrow-right"></i></a>
+  </div>
+</header>
