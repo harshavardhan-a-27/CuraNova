@@ -22,6 +22,7 @@ public final class SchemaInitializer {
 
     public static void initialize(ServletContext ctx) {
         try (Connection con = DBConnection.getConnection()) {
+            ensureCoreTables(con);
             ensureAdminsTable(con);
             ensurePatientsColumns(con);
             ensureAppointmentsColumns(con);
@@ -30,6 +31,51 @@ public final class SchemaInitializer {
             if (ctx != null) {
                 ctx.log("SchemaInitializer warning: " + e.getMessage(), e);
             }
+        }
+    }
+
+
+    /** Create the application's base tables when deploying to a fresh database. */
+    private static void ensureCoreTables(Connection con) throws SQLException {
+        try (Statement st = con.createStatement()) {
+            st.executeUpdate(
+                "CREATE TABLE IF NOT EXISTS patients (" +
+                "patient_id INT AUTO_INCREMENT PRIMARY KEY, " +
+                "patient_code VARCHAR(40) NOT NULL UNIQUE, " +
+                "patient_name VARCHAR(150) NOT NULL, " +
+                "dob DATE NULL, " +
+                "gender VARCHAR(20) NULL, " +
+                "phone VARCHAR(30) NULL, " +
+                "address TEXT NULL, " +
+                "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)"
+            );
+            st.executeUpdate(
+                "CREATE TABLE IF NOT EXISTS doctors (" +
+                "doctor_id INT AUTO_INCREMENT PRIMARY KEY, " +
+                "doctor_name VARCHAR(150) NOT NULL UNIQUE, " +
+                "specialization VARCHAR(120) NULL, " +
+                "start_time TIME NULL, " +
+                "end_time TIME NULL, " +
+                "status VARCHAR(30) NOT NULL DEFAULT 'Available')"
+            );
+            st.executeUpdate(
+                "CREATE TABLE IF NOT EXISTS appointments (" +
+                "id INT AUTO_INCREMENT PRIMARY KEY, " +
+                "patient_id INT NULL, " +
+                "patient_name VARCHAR(150) NOT NULL, " +
+                "phone VARCHAR(30) NULL, " +
+                "doctor_id INT NULL, " +
+                "doctor VARCHAR(150) NOT NULL, " +
+                "appointment_date DATE NOT NULL, " +
+                "appointment_time TIME NULL, " +
+                "reason TEXT NULL, " +
+                "status VARCHAR(20) NOT NULL DEFAULT 'Scheduled', " +
+                "notes TEXT NULL, " +
+                "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, " +
+                "INDEX idx_appointments_date (appointment_date), " +
+                "INDEX idx_appointments_patient (patient_id), " +
+                "INDEX idx_appointments_doctor_slot (doctor, appointment_date, appointment_time))"
+            );
         }
     }
 
